@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Complete Reference - Zalfa Ajeng Suardafa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Courier New', monospace; background: #0d1117; color: #e6edf3; line-height: 1.7; }
+  
+  .header { background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%); border-bottom: 1px solid #21262d; padding: 2rem 3rem; }
+  .header h1 { font-size: 2rem; color: #58a6ff; letter-spacing: 2px; text-transform: uppercase; }
+  .header p { color: #8b949e; margin-top: 0.5rem; font-size: 0.9rem; }
+  .badge { display: inline-block; background: #1f6feb; color: #fff; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; margin-left: 8px; }
+  
+  .nav { display: flex; gap: 0; background: #161b22; border-bottom: 1px solid #21262d; overflow-x: auto; padding: 0 2rem; }
+  .nav a { color: #8b949e; text-decoration: none; padding: 0.75rem 1.25rem; font-size: 0.85rem; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; }
+  .nav a:hover, .nav a.active { color: #58a6ff; border-bottom-color: #58a6ff; }
+  
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem 3rem; }
+  
+  .section { margin-bottom: 3rem; }
+  .section-title { font-size: 1.3rem; color: #f0f6fc; border-left: 4px solid #58a6ff; padding-left: 1rem; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; }
+  .section-subtitle { font-size: 1rem; color: #79c0ff; margin: 1.5rem 0 0.75rem; font-weight: bold; }
+  
+  .desc { color: #8b949e; font-family: Arial, sans-serif; font-size: 0.9rem; margin-bottom: 0.75rem; background: #161b22; border-left: 3px solid #3fb950; padding: 0.5rem 1rem; border-radius: 0 4px 4px 0; }
+  
+  pre { background: #161b22; border: 1px solid #21262d; border-radius: 6px; padding: 1.25rem 1.5rem; overflow-x: auto; margin-bottom: 1rem; position: relative; }
+  pre::before { content: attr(data-lang); position: absolute; top: 8px; right: 12px; font-size: 0.7rem; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
+  
+  .kw { color: #ff7b72; } /* keywords */
+  .fn { color: #d2a8ff; } /* functions */
+  .str { color: #a5d6ff; } /* strings/values */
+  .num { color: #79c0ff; } /* numbers */
+  .cm { color: #8b949e; font-style: italic; } /* comments */
+  .tb { color: #ffa657; } /* table names */
+  .col { color: #7ee787; } /* column names */
+  .op { color: #ff7b72; } /* operators */
+  
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+  
+  .card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem; }
+  .card h4 { color: #79c0ff; margin-bottom: 0.75rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+  
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; margin: 2px; }
+  .tag-ddl { background: #1f3a5f; color: #79c0ff; }
+  .tag-dml { background: #1f4a2f; color: #7ee787; }
+  .tag-dcl { background: #3a1f3a; color: #d2a8ff; }
+  .tag-tcl { background: #4a2f1f; color: #ffa657; }
+  
+  .table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; font-family: Arial, sans-serif; }
+  .table th { background: #1c2128; color: #79c0ff; padding: 0.6rem 0.75rem; text-align: left; border: 1px solid #21262d; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .table td { padding: 0.55rem 0.75rem; border: 1px solid #21262d; color: #c9d1d9; vertical-align: top; }
+  .table tr:nth-child(even) td { background: #161b22; }
+  .table tr:hover td { background: #1c2128; }
+  
+  .divider { border: none; border-top: 1px solid #21262d; margin: 2rem 0; }
+  
+  .note { background: #1c2128; border: 1px solid #3d444d; border-radius: 6px; padding: 0.75rem 1rem; color: #8b949e; font-family: Arial, sans-serif; font-size: 0.85rem; margin: 0.5rem 0 1rem; }
+  .note strong { color: #ffa657; }
+  
+  @media (max-width: 768px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .container { padding: 1rem; }
+    .header { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>SQL Complete Reference <span class="badge">Oracle & MySQL</span></h1>
+  <p>Praktikum Basis Data | Zalfa Ajeng Suardafa | 25/568990/SV/27577 | 2026</p>
+</div>
+
+<nav class="nav">
+  <a href="#soal1" class="active">1. Soal ERD E-Commerce</a>
+  <a href="#soal2">2. Perancangan DB Klinik</a>
+  <a href="#soal3">3. Abstraksi Data</a>
+  <a href="#soal4">4. DBMS</a>
+  <a href="#employee-sql">5. SQL Employee</a>
+  <a href="#ddl">6. DDL</a>
+  <a href="#dml">7. DML</a>
+  <a href="#dcl-tcl">8. DCL & TCL</a>
+  <a href="#query">9. Query Lanjutan</a>
+  <a href="#functions">10. Functions</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== SOAL 1 ===== -->
+<div class="section" id="soal1">
+  <div class="section-title">Soal 1 — ERD E-Commerce (orders, merchants, users, order_items, countries)</div>
+
+  <p class="desc">Berdasarkan ERD pada gambar pertama yang memiliki tabel: <strong>orders, order_items, products, merchants, users, countries</strong></p>
+
+  <!-- 1a -->
+  <div class="section-subtitle">a. CREATE TABLE — Membuat semua tabel</div>
+  <p class="desc">Urutan pembuatan tabel dimulai dari tabel yang tidak memiliki foreign key (tabel induk) terlebih dahulu, kemudian tabel turunan.</p>
+  <pre data-lang="SQL">
+<span class="cm">-- 1. Tabel countries (tidak punya FK, dibuat pertama)</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">countries</span> (
+    <span class="col">code</span>           <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">name</span>           <span class="fn">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">continent_name</span> <span class="fn">VARCHAR</span>(<span class="num">100</span>)
+);
+
+<span class="cm">-- 2. Tabel users</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">users</span> (
+    <span class="col">id</span>           <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">full_name</span>    <span class="fn">VARCHAR</span>(<span class="num">150</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">email</span>        <span class="fn">VARCHAR</span>(<span class="num">200</span>) <span class="kw">UNIQUE NOT NULL</span>,
+    <span class="col">gender</span>       <span class="fn">VARCHAR</span>(<span class="num">20</span>),
+    <span class="col">date_of_birth</span> <span class="fn">VARCHAR</span>(<span class="num">20</span>),
+    <span class="col">country_code</span> <span class="fn">INT</span>,
+    <span class="col">created_at</span>   <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">country_code</span>) <span class="kw">REFERENCES</span> <span class="tb">countries</span>(<span class="col">code</span>)
+);
+
+<span class="cm">-- 3. Tabel merchants</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">merchants</span> (
+    <span class="col">id</span>            <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">merchant_name</span> <span class="fn">VARCHAR</span>(<span class="num">200</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">admin_id</span>      <span class="fn">INT</span>,
+    <span class="col">country_code</span>  <span class="fn">INT</span>,
+    <span class="col">created_at</span>    <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">country_code</span>) <span class="kw">REFERENCES</span> <span class="tb">countries</span>(<span class="col">code</span>)
+);
+
+<span class="cm">-- 4. Tabel products</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">products</span> (
+    <span class="col">id</span>          <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">merchant_id</span> <span class="fn">INT</span>          <span class="kw">NOT NULL</span>,
+    <span class="col">name</span>        <span class="fn">VARCHAR</span>(<span class="num">200</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">price</span>       <span class="fn">INT</span>,
+    <span class="col">status</span>      <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="col">created_at</span>  <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">merchant_id</span>) <span class="kw">REFERENCES</span> <span class="tb">merchants</span>(<span class="col">id</span>)
+);
+
+<span class="cm">-- 5. Tabel orders</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">orders</span> (
+    <span class="col">id</span>         <span class="fn">INT</span>         <span class="kw">PRIMARY KEY</span>,
+    <span class="col">user_id</span>    <span class="fn">INT</span>         <span class="kw">NOT NULL</span>,
+    <span class="col">status</span>     <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="col">created_at</span> <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">user_id</span>) <span class="kw">REFERENCES</span> <span class="tb">users</span>(<span class="col">id</span>)
+);
+
+<span class="cm">-- 6. Tabel order_items</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">order_items</span> (
+    <span class="col">order_id</span>   <span class="fn">INT</span> <span class="kw">NOT NULL</span>,
+    <span class="col">product_id</span> <span class="fn">INT</span> <span class="kw">NOT NULL</span>,
+    <span class="col">quantity</span>   <span class="fn">INT</span>,
+    <span class="kw">PRIMARY KEY</span> (<span class="col">order_id</span>, <span class="col">product_id</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">order_id</span>)   <span class="kw">REFERENCES</span> <span class="tb">orders</span>(<span class="col">id</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">product_id</span>) <span class="kw">REFERENCES</span> <span class="tb">products</span>(<span class="col">id</span>)
+);</pre>
+
+  <!-- 1b -->
+  <div class="section-subtitle">b. Produk dengan harga lebih dari 1 juta rupiah</div>
+  <p class="desc">Menggunakan klausa WHERE dengan operator perbandingan untuk memfilter data berdasarkan harga.</p>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span> 
+    <span class="col">id</span>,
+    <span class="col">name</span>        <span class="kw">AS</span> nama_produk,
+    <span class="col">price</span>       <span class="kw">AS</span> harga,
+    <span class="col">status</span>
+<span class="kw">FROM</span> <span class="tb">products</span>
+<span class="kw">WHERE</span> <span class="col">price</span> <span class="op">></span> <span class="num">1000000</span>
+<span class="kw">ORDER BY</span> <span class="col">price</span> <span class="kw">DESC</span>;</pre>
+
+  <!-- 1c -->
+  <div class="section-subtitle">c. User yang lahir sebelum tahun 2000</div>
+  <p class="desc">Karena date_of_birth bertipe VARCHAR, kita extract tahun menggunakan SUBSTR (Oracle) atau fungsi LEFT (MySQL).</p>
+  <pre data-lang="SQL">
+<span class="cm">-- MySQL:</span>
+<span class="kw">SELECT</span> 
+    <span class="col">id</span>,
+    <span class="col">full_name</span>,
+    <span class="col">date_of_birth</span>,
+    <span class="col">email</span>
+<span class="kw">FROM</span> <span class="tb">users</span>
+<span class="kw">WHERE</span> <span class="fn">LEFT</span>(<span class="col">date_of_birth</span>, <span class="num">4</span>) <span class="op"><</span> <span class="str">'2000'</span>
+<span class="kw">ORDER BY</span> <span class="col">date_of_birth</span>;
+
+<span class="cm">-- Oracle SQL Developer (alternatif):</span>
+<span class="kw">SELECT</span> 
+    <span class="col">id</span>,
+    <span class="col">full_name</span>,
+    <span class="col">date_of_birth</span>
+<span class="kw">FROM</span> <span class="tb">users</span>
+<span class="kw">WHERE</span> <span class="fn">SUBSTR</span>(<span class="col">date_of_birth</span>, <span class="num">1</span>, <span class="num">4</span>) <span class="op"><</span> <span class="str">'2000'</span>;</pre>
+
+  <!-- 1d -->
+  <div class="section-subtitle">d. Semua produk beserta nama penjual (merchants) — JOIN</div>
+  <p class="desc">Menggunakan INNER JOIN atau LEFT JOIN untuk menggabungkan tabel products dengan merchants berdasarkan merchant_id.</p>
+  <pre data-lang="SQL">
+<span class="cm">-- Semua produk + nama merchant (INNER JOIN)</span>
+<span class="kw">SELECT</span> 
+    <span class="col">p</span>.<span class="col">id</span>            <span class="kw">AS</span> product_id,
+    <span class="col">p</span>.<span class="col">name</span>          <span class="kw">AS</span> nama_produk,
+    <span class="col">p</span>.<span class="col">price</span>         <span class="kw">AS</span> harga,
+    <span class="col">p</span>.<span class="col">status</span>,
+    <span class="col">m</span>.<span class="col">merchant_name</span> <span class="kw">AS</span> nama_penjual
+<span class="kw">FROM</span> <span class="tb">products</span> <span class="col">p</span>
+<span class="kw">JOIN</span> <span class="tb">merchants</span> <span class="col">m</span> <span class="kw">ON</span> <span class="col">p</span>.<span class="col">merchant_id</span> <span class="op">=</span> <span class="col">m</span>.<span class="col">id</span>
+<span class="kw">ORDER BY</span> <span class="col">m</span>.<span class="col">merchant_name</span>, <span class="col">p</span>.<span class="col">name</span>;
+
+<span class="cm">-- LEFT JOIN: tampilkan produk meski tanpa merchant</span>
+<span class="kw">SELECT</span> 
+    <span class="col">p</span>.<span class="col">name</span>          <span class="kw">AS</span> nama_produk,
+    <span class="fn">COALESCE</span>(<span class="col">m</span>.<span class="col">merchant_name</span>, <span class="str">'Tidak Ada Penjual'</span>) <span class="kw">AS</span> nama_penjual
+<span class="kw">FROM</span> <span class="tb">products</span> <span class="col">p</span>
+<span class="kw">LEFT JOIN</span> <span class="tb">merchants</span> <span class="col">m</span> <span class="kw">ON</span> <span class="col">p</span>.<span class="col">merchant_id</span> <span class="op">=</span> <span class="col">m</span>.<span class="col">id</span>;</pre>
+
+  <!-- 1e -->
+  <div class="section-subtitle">e. User yang berasal dari Indonesia</div>
+  <p class="desc">Menggunakan JOIN antara tabel users dan countries, kemudian filter berdasarkan nama negara.</p>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span> 
+    <span class="col">u</span>.<span class="col">id</span>,
+    <span class="col">u</span>.<span class="col">full_name</span>,
+    <span class="col">u</span>.<span class="col">email</span>,
+    <span class="col">u</span>.<span class="col">gender</span>,
+    <span class="col">c</span>.<span class="col">name</span> <span class="kw">AS</span> negara
+<span class="kw">FROM</span> <span class="tb">users</span> <span class="col">u</span>
+<span class="kw">JOIN</span> <span class="tb">countries</span> <span class="col">c</span> <span class="kw">ON</span> <span class="col">u</span>.<span class="col">country_code</span> <span class="op">=</span> <span class="col">c</span>.<span class="col">code</span>
+<span class="kw">WHERE</span> <span class="fn">UPPER</span>(<span class="col">c</span>.<span class="col">name</span>) <span class="op">=</span> <span class="str">'INDONESIA'</span>
+<span class="kw">ORDER BY</span> <span class="col">u</span>.<span class="col">full_name</span>;</pre>
+
+  <!-- 1f -->
+  <div class="section-subtitle">f. Produk yang dijual oleh penjual dari Indonesia</div>
+  <p class="desc">Multi-table JOIN: products → merchants → countries, filter berdasarkan country.name = 'Indonesia'.</p>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span> 
+    <span class="col">p</span>.<span class="col">id</span>            <span class="kw">AS</span> product_id,
+    <span class="col">p</span>.<span class="col">name</span>          <span class="kw">AS</span> nama_produk,
+    <span class="col">p</span>.<span class="col">price</span>         <span class="kw">AS</span> harga,
+    <span class="col">m</span>.<span class="col">merchant_name</span> <span class="kw">AS</span> nama_penjual,
+    <span class="col">c</span>.<span class="col">name</span>          <span class="kw">AS</span> negara_penjual
+<span class="kw">FROM</span> <span class="tb">products</span> <span class="col">p</span>
+<span class="kw">JOIN</span> <span class="tb">merchants</span> <span class="col">m</span>  <span class="kw">ON</span> <span class="col">p</span>.<span class="col">merchant_id</span>  <span class="op">=</span> <span class="col">m</span>.<span class="col">id</span>
+<span class="kw">JOIN</span> <span class="tb">countries</span> <span class="col">c</span>  <span class="kw">ON</span> <span class="col">m</span>.<span class="col">country_code</span> <span class="op">=</span> <span class="col">c</span>.<span class="col">code</span>
+<span class="kw">WHERE</span> <span class="fn">UPPER</span>(<span class="col">c</span>.<span class="col">name</span>) <span class="op">=</span> <span class="str">'INDONESIA'</span>
+<span class="kw">ORDER BY</span> <span class="col">m</span>.<span class="col">merchant_name</span>, <span class="col">p</span>.<span class="col">name</span>;</pre>
+</div>
+
+<hr class="divider">
+
+<!-- ===== SOAL 2 ===== -->
+<div class="section" id="soal2">
+  <div class="section-title">Soal 2 — Perancangan Basis Data Klinik Sehat Sejahtera (Step-by-Step)</div>
+
+  <div class="section-subtitle">Step 1: Identifikasi Kebutuhan (Requirements Analysis)</div>
+  <p class="desc">Dari spesifikasi: mencatat data pasien, pendaftaran, hasil pemeriksaan, dokter + asisten, dan resep yang diberikan dokter.</p>
+  <pre data-lang="TEXT">
+Kebutuhan Fungsional:
+  1. Mencatat data PASIEN (identitas)
+  2. Mencatat PENDAFTARAN pasien (jadwal periksa)
+  3. Mencatat hasil PEMERIKSAAN
+  4. Mencatat DOKTER yang memeriksa
+  5. Mencatat ASISTEN yang membantu dokter
+  6. Mencatat RESEP yang diberikan dokter</pre>
+
+  <div class="section-subtitle">Step 2: Identifikasi Entitas</div>
+  <pre data-lang="TEXT">
+  ENTITAS         KETERANGAN
+  ----------      ----------------------------------------
+  PASIEN          Orang yang berobat ke klinik
+  DOKTER          Dokter yang melakukan pemeriksaan
+  ASISTEN         Asisten yang membantu dokter
+  PENDAFTARAN     Proses registrasi pasien untuk periksa
+  PEMERIKSAAN     Proses dokter memeriksa pasien
+  OBAT            Daftar obat yang tersedia
+  RESEP           Obat yang diberikan per pemeriksaan</pre>
+
+  <div class="section-subtitle">Step 3: Identifikasi Atribut Setiap Entitas</div>
+  <pre data-lang="TEXT">
+  PASIEN:      id_pasien(PK), nama, tgl_lahir, jenis_kelamin, alamat, no_telp
+  DOKTER:      id_dokter(PK), nama, spesialis, no_telp, jadwal
+  ASISTEN:     id_asisten(PK), nama, no_telp
+  PENDAFTARAN: id_daftar(PK), id_pasien(FK), tgl_daftar, keluhan, status
+  PEMERIKSAAN: id_periksa(PK), id_daftar(FK), id_dokter(FK), id_asisten(FK),
+               tgl_periksa, diagnosa, catatan
+  OBAT:        id_obat(PK), nama_obat, satuan, harga
+  RESEP:       id_resep(PK), id_periksa(FK), id_obat(FK), jumlah, aturan_pakai</pre>
+
+  <div class="section-subtitle">Step 4: Identifikasi Relasi (Relationship)</div>
+  <pre data-lang="TEXT">
+  RELASI                              KARDINALITAS
+  --------------------------------    ---------------
+  PASIEN      → PENDAFTARAN           1 : N (satu pasien bisa daftar berkali-kali)
+  PENDAFTARAN → PEMERIKSAAN           1 : 1 (satu pendaftaran = satu pemeriksaan)
+  DOKTER      → PEMERIKSAAN           1 : N (satu dokter bisa periksa banyak pasien)
+  ASISTEN     → PEMERIKSAAN           1 : N (satu asisten bisa bantu banyak periksa)
+  PEMERIKSAAN → RESEP                 1 : N (satu periksa bisa berikan banyak resep)
+  OBAT        → RESEP                 1 : N (satu obat bisa ada di banyak resep)</pre>
+
+  <div class="section-subtitle">Step 5: ERD Klinik (bentuk teks/diagram)</div>
+  <pre data-lang="TEXT">
+  [PASIEN] ──1──N── [PENDAFTARAN] ──1──1── [PEMERIKSAAN]
+                                               │    │
+                                          N    │    │ N
+                                         [DOKTER] [ASISTEN]
+                                               │
+                                               1──N── [RESEP] ──N──1── [OBAT]</pre>
+
+  <div class="section-subtitle">Step 6: DDL — Implementasi SQL</div>
+  <pre data-lang="SQL">
+<span class="kw">CREATE TABLE</span> <span class="tb">pasien</span> (
+    <span class="col">id_pasien</span>      <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">nama</span>           <span class="fn">VARCHAR</span>(<span class="num">150</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">tgl_lahir</span>      <span class="fn">DATE</span>,
+    <span class="col">jenis_kelamin</span>  <span class="fn">CHAR</span>(<span class="num">1</span>),
+    <span class="col">alamat</span>         <span class="fn">VARCHAR</span>(<span class="num">300</span>),
+    <span class="col">no_telp</span>        <span class="fn">VARCHAR</span>(<span class="num">20</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tb">dokter</span> (
+    <span class="col">id_dokter</span>  <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">nama</span>       <span class="fn">VARCHAR</span>(<span class="num">150</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">spesialis</span>  <span class="fn">VARCHAR</span>(<span class="num">100</span>),
+    <span class="col">no_telp</span>    <span class="fn">VARCHAR</span>(<span class="num">20</span>),
+    <span class="col">jadwal</span>     <span class="fn">VARCHAR</span>(<span class="num">200</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tb">asisten</span> (
+    <span class="col">id_asisten</span> <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">nama</span>       <span class="fn">VARCHAR</span>(<span class="num">150</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">no_telp</span>    <span class="fn">VARCHAR</span>(<span class="num">20</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tb">obat</span> (
+    <span class="col">id_obat</span>    <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">nama_obat</span>  <span class="fn">VARCHAR</span>(<span class="num">200</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">satuan</span>     <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="col">harga</span>      <span class="fn">DECIMAL</span>(<span class="num">12</span>,<span class="num">2</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tb">pendaftaran</span> (
+    <span class="col">id_daftar</span>  <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">id_pasien</span>  <span class="fn">INT</span>          <span class="kw">NOT NULL</span>,
+    <span class="col">tgl_daftar</span> <span class="fn">DATE</span>         <span class="kw">NOT NULL</span>,
+    <span class="col">keluhan</span>    <span class="fn">VARCHAR</span>(<span class="num">500</span>),
+    <span class="col">status</span>     <span class="fn">VARCHAR</span>(<span class="num">50</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">id_pasien</span>) <span class="kw">REFERENCES</span> <span class="tb">pasien</span>(<span class="col">id_pasien</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tb">pemeriksaan</span> (
+    <span class="col">id_periksa</span>  <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">id_daftar</span>   <span class="fn">INT</span>          <span class="kw">UNIQUE NOT NULL</span>,
+    <span class="col">id_dokter</span>   <span class="fn">INT</span>          <span class="kw">NOT NULL</span>,
+    <span class="col">id_asisten</span>  <span class="fn">INT</span>,
+    <span class="col">tgl_periksa</span> <span class="fn">DATE</span>,
+    <span class="col">diagnosa</span>    <span class="fn">VARCHAR</span>(<span class="num">500</span>),
+    <span class="col">catatan</span>     <span class="fn">VARCHAR</span>(<span class="num">1000</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">id_daftar</span>)  <span class="kw">REFERENCES</span> <span class="tb">pendaftaran</span>(<span class="col">id_daftar</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">id_dokter</span>)  <span class="kw">REFERENCES</span> <span class="tb">dokter</span>(<span class="col">id_dokter</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">id_asisten</span>) <span class="kw">REFERENCES</span> <span class="tb">asisten</span>(<span class="col">id_asisten</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tb">resep</span> (
+    <span class="col">id_resep</span>    <span class="fn">INT</span>          <span class="kw">PRIMARY KEY</span>,
+    <span class="col">id_periksa</span>  <span class="fn">INT</span>          <span class="kw">NOT NULL</span>,
+    <span class="col">id_obat</span>     <span class="fn">INT</span>          <span class="kw">NOT NULL</span>,
+    <span class="col">jumlah</span>      <span class="fn">INT</span>,
+    <span class="col">aturan_pakai</span> <span class="fn">VARCHAR</span>(<span class="num">200</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">id_periksa</span>) <span class="kw">REFERENCES</span> <span class="tb">pemeriksaan</span>(<span class="col">id_periksa</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">id_obat</span>)    <span class="kw">REFERENCES</span> <span class="tb">obat</span>(<span class="col">id_obat</span>)
+);</pre>
+</div>
+
+<hr class="divider">
+
+<!-- ===== SOAL 3 ===== -->
+<div class="section" id="soal3">
+  <div class="section-title">Soal 3 — 3 Level Abstraksi Basis Data</div>
+  <p> Abstraksi basis data merupakan cara untuk menyederhanakan kompleksitas penyimpanan data dengan membaginya ke dalam tiga level, yaitu level fisik (physical level), level logis/konseptual (logical/conceptual level), dan level tampilan (view level).</p>
+  <div class="grid3">
+    <div class="card">
+      <h4>Level 1: Physical (Internal)</h4>
+      <p style="font-size:0.75rem; padding:0.75rem;">
+        <p>Level fisik adalah level paling rendah yang menggambarkan bagaimana data sebenarnya</p>
+        <p>disimpan di dalam media penyimpanan, seperti struktur file, indeks, dan lokasi</p>
+        penyimpanan di disk. Contohnya, data mahasiswa disimpan dalam bentuk file dengan 
+        format tertentu, menggunakan indeks B-tree untuk mempercepat pencarian, serta 
+        tersimpan dalam blok-blok disk. </p>
+<span class="cm">-- Bagaimana data disimpan secara fisik
+-- di disk/storage (invisible ke user)</span>
+<br>
+<span class= "kw">Block</span> <span class="tb">0x00A3F2</span>:</p>
+        <p>Record</p>:<span class="fn">[0001][Ahmad][0x0034]</span>
+        <p>Index: <span class="kw">B-Tree on </span>id_pasien</p>
+        <p>Tablespace: USERS </p>
+        <p>Extent: <span class="fn">64KB</span></br></p>
+      <p style="color:#8b949e; font-family:Arial; font-size:0.8rem; margin-top:0.5rem;">Menyangkut struktur penyimpanan fisik, format file, indeks, dan algoritma akses data di disk.</p>
+    </div>
+    <div class="card">
+      <h4>Level 2: Conceptual (Logical)</h4>
+      <p>Level logis atau konseptual berada di tengah dan menjelaskan 
+        struktur keseluruhan database secara global, seperti tabel, atribut, relasi, 
+        dan constraint tanpa memperhatikan bagaimana data disimpan secara fisik. 
+        Contohnya adalah tabel Mahasiswa (NIM, Nama, Jurusan) yang berelasi dengan tabel MataKuliah. </p>
+      <pre style="font-size:0.75rem; padding:0.75rem;">
+<span class="cm">-- Apa yang ada dalam database
+-- (dilihat oleh DBA/developer)</span>
+
+<span class="kw">TABLE</span> <span class="tb">pasien</span> (
+  id_pasien <span class="fn">INT</span> <span class="kw">PK</span>,
+  nama <span class="fn">VARCHAR</span>(<span class="num">150</span>),
+  tgl_lahir <span class="fn">DATE</span>
+)
+
+<span class="kw">RELATIONSHIP</span>:
+pasien → pemeriksaan (1:N)</pre>
+      <p style="color:#8b949e; font-family:Arial; font-size:0.8rem; margin-top:0.5rem;">Mendeskripsikan struktur keseluruhan database: tabel, atribut, relasi, dan constraint. Ditulis dengan DDL.</p>
+    </div>
+    <div class="card">
+      <h4>Level 3: View (External)</h4>
+      <p>level tampilan adalah level paling tinggi yang 
+        berhubungan langsung dengan pengguna, di mana pengguna 
+        hanya melihat sebagian data sesuai kebutuhan. Contohnya, 
+        seorang dosen hanya melihat data mahasiswa berupa NIM dan 
+        Nama tanpa melihat detail lain seperti alamat atau data keuangan. 
+        Dengan adanya tiga level ini, pengguna tidak perlu memahami detail 
+        teknis penyimpanan data, sehingga sistem menjadi lebih fleksibel dan mudah digunakan.</p>
+
+      <pre style="font-size:0.75rem; padding:0.75rem;">
+<span class="cm">-- Apa yang dilihat pengguna akhir
+-- (partial view sesuai kebutuhan)</span>
+
+<span class="kw">VIEW</span> <span class="tb">data_pasien_hari_ini</span>:
+  nama_pasien | keluhan | dokter
+  ------------+----------+-------
+  Ahmad       | Demam   | dr. Budi
+  Sari        | Batuk   | dr. Ani</pre>
+      <p style="color:#8b949e; font-family:Arial; font-size:0.8rem; margin-top:0.5rem;">Setiap pengguna hanya melihat sebagian data yang relevan. Bisa berupa VIEW atau laporan. Menyembunyikan kompleksitas.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+
+<!-- ===== SOAL 4 ===== -->
+<div class="section" id="soal4">
+  <div class="section-title">Soal 4 — Alasan & Keuntungan Penggunaan DBMS</div>
+  <p>Database Management System (DBMS) digunakan dalam aplikasi 
+    komputer karena memiliki banyak keunggulan dibandingkan penyimpanan 
+    data secara manual atau menggunakan file biasa. Salah satu alasan 
+    utama penggunaan DBMS adalah untuk mengelola data secara terstruktur dan 
+    terpusat sehingga memudahkan dalam pengolahan, pencarian, dan pemeliharaan 
+    data. DBMS juga mengurangi redundansi atau duplikasi data, karena data disimpan
+     dalam satu sistem yang terintegrasi, sehingga menghindari inkonsistensi data. 
+     Selain itu, DBMS menyediakan mekanisme keamanan (security) dengan pengaturan hak 
+     akses pengguna, sehingga hanya pihak tertentu yang dapat melihat atau mengubah data. 
+     <span class="fn">Keuntungan lainnya adalah adanya fitur backup dan recovery yang memungkinkan data 
+     dapat dipulihkan jika terjadi kerusakan atau kehilangan. DBMS juga mendukung 
+     multi-user access, sehingga banyak pengguna dapat mengakses data secara bersamaan 
+     tanpa konflik melalui mekanisme kontrol transaksi.</span>
+    <span class="kw">Tujuan utama penggunaan DBMS adalah untuk 
+        meningkatkan efisiensi, keakuratan, dan keandalan data dalam 
+        suatu sistem informasi, serta mempermudah pengembangan aplikasi karena
+         pengelolaan data sudah ditangani oleh sistem DBMS itu sendiri. Dengan demikian, 
+         DBMS menjadi komponen penting dalam berbagai aplikasi modern seperti sistem akademik, 
+         perbankan, dan e-commerce.</span>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>1. Data Independence</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">Program aplikasi tidak perlu diubah ketika struktur data berubah. DBMS memisahkan logika program dari penyimpanan fisik data (physical & logical independence).</p>
+    </div>
+    <div class="card">
+      <h4>2. Mengurangi Redundansi</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">Data disimpan terpusat sehingga tidak ada duplikasi di banyak file. Normalisasi memastikan setiap fakta disimpan hanya sekali, menghemat storage.</p>
+    </div>
+    <div class="card">
+      <h4>3. Integritas Data (Constraint)</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">DBMS mendukung constraint: PRIMARY KEY, FOREIGN KEY, CHECK, NOT NULL, UNIQUE — menjamin data selalu valid dan konsisten.</p>
+    </div>
+    <div class="card">
+      <h4>4. Keamanan (Security)</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">DBMS menyediakan sistem autentikasi dan otorisasi. Akses data bisa dibatasi per pengguna/role menggunakan GRANT dan REVOKE.</p>
+    </div>
+    <div class="card">
+      <h4>5. Concurrent Access</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">Banyak pengguna bisa mengakses data bersamaan tanpa konflik. DBMS menggunakan mekanisme locking dan MVCC untuk menjaga konsistensi.</p>
+    </div>
+    <div class="card">
+      <h4>6. Backup & Recovery</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">DBMS menyediakan fitur backup otomatis dan pemulihan data dari kegagalan sistem (crash recovery) menggunakan transaction log.</p>
+    </div>
+    <div class="card">
+      <h4>7. Transaction Management</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">Mendukung sifat ACID (Atomicity, Consistency, Isolation, Durability) untuk menjamin setiap transaksi aman dan tidak merusak data.</p>
+    </div>
+    <div class="card">
+      <h4>8. Query Optimization</h4>
+      <p style="color:#c9d1d9; font-family:Arial; font-size:0.85rem;">DBMS memiliki query optimizer yang otomatis memilih cara paling efisien untuk mengambil data, sehingga performa lebih baik dari file manual.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== EMPLOYEE SQL ===== -->
+<div class="section" id="employee-sql">
+  <div class="section-title">SQL Lengkap — ERD Employee (employees, departments, dept_emp, dept_manager, salaries, titles)</div>
+
+  <p class="desc">Berdasarkan ERD gambar kedua yang berisi tabel HR Database klasik.</p>
+
+  <div class="section-subtitle">DDL — CREATE TABLE semua tabel Employee</div>
+  <pre data-lang="SQL">
+<span class="cm">-- ============================================
+-- TABEL 1: employees (tabel utama pegawai)
+-- ============================================</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">employees</span> (
+    <span class="col">emp_no</span>     <span class="fn">INT</span>(<span class="num">11</span>)       <span class="kw">NOT NULL PRIMARY KEY</span>,
+    <span class="col">birth_date</span> <span class="fn">DATE</span>         <span class="kw">NOT NULL</span>,
+    <span class="col">first_name</span> <span class="fn">VARCHAR</span>(<span class="num">14</span>)  <span class="kw">NOT NULL</span>,
+    <span class="col">last_name</span>  <span class="fn">VARCHAR</span>(<span class="num">16</span>)  <span class="kw">NOT NULL</span>,
+    <span class="col">gender</span>     <span class="fn">ENUM</span>(<span class="str">'M'</span>,<span class="str">'F'</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">hire_date</span>  <span class="fn">DATE</span>         <span class="kw">NOT NULL</span>
+);
+
+<span class="cm">-- ============================================
+-- TABEL 2: departments (tabel departemen)
+-- ============================================</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">departments</span> (
+    <span class="col">dept_no</span>   <span class="fn">CHAR</span>(<span class="num">4</span>)      <span class="kw">NOT NULL PRIMARY KEY</span>,
+    <span class="col">dept_name</span> <span class="fn">VARCHAR</span>(<span class="num">40</span>) <span class="kw">NOT NULL UNIQUE</span>
+);
+
+<span class="cm">-- ============================================
+-- TABEL 3: dept_emp (relasi karyawan-departemen)
+-- ============================================</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">dept_emp</span> (
+    <span class="col">emp_no</span>    <span class="fn">INT</span>(<span class="num">11</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">dept_no</span>   <span class="fn">CHAR</span>(<span class="num">4</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">from_date</span> <span class="fn">DATE</span>    <span class="kw">NOT NULL</span>,
+    <span class="col">to_date</span>   <span class="fn">DATE</span>    <span class="kw">NOT NULL</span>,
+    <span class="kw">PRIMARY KEY</span> (<span class="col">emp_no</span>, <span class="col">dept_no</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">emp_no</span>)  <span class="kw">REFERENCES</span> <span class="tb">employees</span>(<span class="col">emp_no</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">dept_no</span>) <span class="kw">REFERENCES</span> <span class="tb">departments</span>(<span class="col">dept_no</span>)
+);
+
+<span class="cm">-- ============================================
+-- TABEL 4: dept_manager (manajer departemen)
+-- ============================================</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">dept_manager</span> (
+    <span class="col">dept_no</span>   <span class="fn">CHAR</span>(<span class="num">4</span>)  <span class="kw">NOT NULL</span>,
+    <span class="col">emp_no</span>    <span class="fn">INT</span>(<span class="num">11</span>)  <span class="kw">NOT NULL</span>,
+    <span class="col">from_date</span> <span class="fn">DATE</span>     <span class="kw">NOT NULL</span>,
+    <span class="col">to_date</span>   <span class="fn">DATE</span>     <span class="kw">NOT NULL</span>,
+    <span class="kw">PRIMARY KEY</span> (<span class="col">dept_no</span>, <span class="col">emp_no</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">emp_no</span>)  <span class="kw">REFERENCES</span> <span class="tb">employees</span>(<span class="col">emp_no</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">dept_no</span>) <span class="kw">REFERENCES</span> <span class="tb">departments</span>(<span class="col">dept_no</span>)
+);
+
+<span class="cm">-- ============================================
+-- TABEL 5: salaries (gaji karyawan)
+-- ============================================</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">salaries</span> (
+    <span class="col">emp_no</span>    <span class="fn">INT</span>(<span class="num">11</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">salary</span>    <span class="fn">INT</span>(<span class="num">11</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">from_date</span> <span class="fn">DATE</span>    <span class="kw">NOT NULL</span>,
+    <span class="col">to_date</span>   <span class="fn">DATE</span>    <span class="kw">NOT NULL</span>,
+    <span class="kw">PRIMARY KEY</span> (<span class="col">emp_no</span>, <span class="col">from_date</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">emp_no</span>) <span class="kw">REFERENCES</span> <span class="tb">employees</span>(<span class="col">emp_no</span>)
+);
+
+<span class="cm">-- ============================================
+-- TABEL 6: titles (jabatan karyawan)
+-- ============================================</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">titles</span> (
+    <span class="col">emp_no</span>    <span class="fn">INT</span>(<span class="num">11</span>)     <span class="kw">NOT NULL</span>,
+    <span class="col">title</span>     <span class="fn">VARCHAR</span>(<span class="num">50</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">from_date</span> <span class="fn">DATE</span>        <span class="kw">NOT NULL</span>,
+    <span class="col">to_date</span>   <span class="fn">DATE</span>,
+    <span class="kw">PRIMARY KEY</span> (<span class="col">emp_no</span>, <span class="col">title</span>, <span class="col">from_date</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">emp_no</span>) <span class="kw">REFERENCES</span> <span class="tb">employees</span>(<span class="col">emp_no</span>)
+);</pre>
+
+  <div class="section-subtitle">DML — INSERT data sample</div>
+  <pre data-lang="SQL">
+<span class="cm">-- Insert employees</span>
+<span class="kw">INSERT INTO</span> <span class="tb">employees</span> (<span class="col">emp_no</span>,<span class="col">birth_date</span>,<span class="col">first_name</span>,<span class="col">last_name</span>,<span class="col">gender</span>,<span class="col">hire_date</span>)
+<span class="kw">VALUES</span>
+  (<span class="num">10001</span>, <span class="str">'1990-01-15'</span>, <span class="str">'Ahmad'</span>,   <span class="str">'Santoso'</span>,  <span class="str">'M'</span>, <span class="str">'2015-03-01'</span>),
+  (<span class="num">10002</span>, <span class="str">'1988-07-22'</span>, <span class="str">'Sari'</span>,    <span class="str">'Dewi'</span>,     <span class="str">'F'</span>, <span class="str">'2016-06-15'</span>),
+  (<span class="num">10003</span>, <span class="str">'1992-03-10'</span>, <span class="str">'Budi'</span>,    <span class="str">'Hartono'</span>,  <span class="str">'M'</span>, <span class="str">'2017-01-20'</span>),
+  (<span class="num">10004</span>, <span class="str">'1985-11-05'</span>, <span class="str">'Rini'</span>,    <span class="str">'Kusuma'</span>,   <span class="str">'F'</span>, <span class="str">'2014-09-10'</span>),
+  (<span class="num">10005</span>, <span class="str">'1978-04-30'</span>, <span class="str">'Joko'</span>,    <span class="str">'Widodo'</span>,   <span class="str">'M'</span>, <span class="str">'2010-05-01'</span>);
+
+<span class="cm">-- Insert departments</span>
+<span class="kw">INSERT INTO</span> <span class="tb">departments</span> (<span class="col">dept_no</span>, <span class="col">dept_name</span>)
+<span class="kw">VALUES</span>
+  (<span class="str">'D001'</span>, <span class="str">'Engineering'</span>),
+  (<span class="str">'D002'</span>, <span class="str">'Finance'</span>),
+  (<span class="str">'D003'</span>, <span class="str">'Human Resources'</span>),
+  (<span class="str">'D004'</span>, <span class="str">'Marketing'</span>),
+  (<span class="str">'D005'</span>, <span class="str">'Sales'</span>);
+
+<span class="cm">-- Insert dept_emp (karyawan-departemen)</span>
+<span class="kw">INSERT INTO</span> <span class="tb">dept_emp</span> <span class="kw">VALUES</span>
+  (<span class="num">10001</span>, <span class="str">'D001'</span>, <span class="str">'2015-03-01'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10002</span>, <span class="str">'D002'</span>, <span class="str">'2016-06-15'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10003</span>, <span class="str">'D001'</span>, <span class="str">'2017-01-20'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10004</span>, <span class="str">'D003'</span>, <span class="str">'2014-09-10'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10005</span>, <span class="str">'D001'</span>, <span class="str">'2010-05-01'</span>, <span class="str">'9999-01-01'</span>);
+
+<span class="cm">-- Insert dept_manager</span>
+<span class="kw">INSERT INTO</span> <span class="tb">dept_manager</span> <span class="kw">VALUES</span>
+  (<span class="str">'D001'</span>, <span class="num">10005</span>, <span class="str">'2010-05-01'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="str">'D002'</span>, <span class="num">10002</span>, <span class="str">'2016-06-15'</span>, <span class="str">'9999-01-01'</span>);
+
+<span class="cm">-- Insert salaries</span>
+<span class="kw">INSERT INTO</span> <span class="tb">salaries</span> <span class="kw">VALUES</span>
+  (<span class="num">10001</span>, <span class="num">8500000</span>,  <span class="str">'2015-03-01'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10002</span>, <span class="num">7200000</span>,  <span class="str">'2016-06-15'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10003</span>, <span class="num">6800000</span>,  <span class="str">'2017-01-20'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10004</span>, <span class="num">9000000</span>,  <span class="str">'2014-09-10'</span>, <span class="str">'9999-01-01'</span>),
+  (<span class="num">10005</span>, <span class="num">12000000</span>, <span class="str">'2010-05-01'</span>, <span class="str">'9999-01-01'</span>);
+
+<span class="cm">-- Insert titles</span>
+<span class="kw">INSERT INTO</span> <span class="tb">titles</span> <span class="kw">VALUES</span>
+  (<span class="num">10001</span>, <span class="str">'Senior Engineer'</span>,  <span class="str">'2015-03-01'</span>, <span class="kw">NULL</span>),
+  (<span class="num">10002</span>, <span class="str">'Finance Manager'</span>,  <span class="str">'2016-06-15'</span>, <span class="kw">NULL</span>),
+  (<span class="num">10003</span>, <span class="str">'Junior Engineer'</span>,  <span class="str">'2017-01-20'</span>, <span class="kw">NULL</span>),
+  (<span class="num">10004</span>, <span class="str">'HR Specialist'</span>,    <span class="str">'2014-09-10'</span>, <span class="kw">NULL</span>),
+  (<span class="num">10005</span>, <span class="str">'Engineering Lead'</span>, <span class="str">'2010-05-01'</span>, <span class="kw">NULL</span>);
+
+<span class="kw">COMMIT</span>;</pre>
+
+  <div class="section-subtitle">SELECT Query — Semua tabel Employee</div>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">departments</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">dept_emp</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">dept_manager</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">salaries</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">titles</span>;
+
+<span class="cm">-- Tampilkan karyawan beserta departemen dan gajinya</span>
+<span class="kw">SELECT</span> 
+    <span class="col">e</span>.<span class="col">emp_no</span>,
+    <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">e</span>.<span class="col">last_name</span>,
+    <span class="col">d</span>.<span class="col">dept_name</span>,
+    <span class="col">s</span>.<span class="col">salary</span>,
+    <span class="col">t</span>.<span class="col">title</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">JOIN</span> <span class="tb">dept_emp</span>    <span class="col">de</span> <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>
+<span class="kw">JOIN</span> <span class="tb">departments</span> <span class="col">d</span>  <span class="kw">ON</span> <span class="col">de</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="col">d</span>.<span class="col">dept_no</span>
+<span class="kw">JOIN</span> <span class="tb">salaries</span>    <span class="col">s</span>  <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">s</span>.<span class="col">emp_no</span>
+<span class="kw">JOIN</span> <span class="tb">titles</span>      <span class="col">t</span>  <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">t</span>.<span class="col">emp_no</span>
+<span class="kw">ORDER BY</span> <span class="col">s</span>.<span class="col">salary</span> <span class="kw">DESC</span>;</pre>
+</div>
+
+<hr class="divider">
+
+<!--=====TUGAS LAPRAK====-->
+<br class="section" id="soal3">
+  <div class="section-title">Soal LAPRAK - EMPLOYEE</div>
+  <p>JAWABAN SQL</p>
+  <p>buat user</p>
+  <br><span class="kw">CREATE USER employee IDENTIFIED BY 123;</span></br>
+  <br><span class="tb">GRANT CONNECT, RESOURCE TO employee;</span></br>
+  <br><span class="fn">ALTER USER employee QUOTA UNLIMITED ON USERS;</span></br>
+
+  <h4>buat tabel</h4>
+  <h4>table employee</h4>
+    <br><span class="kw">CREATE TABLE employee.employees (</span></br>
+    <br><span class="col">emp_no</span> <span class="fn">INT</span> PRIMARY KEY,</br>
+    <br><span class="col">birth_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="col">first_name</span> <span class="fn">VARCHAR</span>(14) NOT NULL,</br>
+    <br><span class="col">last_name</span> <span class="fn">VARCHAR</span>(16) NOT NULL,</br>
+    <br><span class="col">gender</span> <span class="fn">CHAR</span>(1) NOT NULL,</br>
+    <br><span class="col">hire_date</span> <span class="fn">DATE</span> NOT NULL</br>
+    <br><span class="kw">);</span></br>
+
+  <h4>table departments</h4>
+    <br><span class="kw">CREATE TABLE employee.departments (</span></br>
+    <br><span class="col">dept_no</span> <span class="fn">CHAR</span>(4) PRIMARY KEY,</br>
+    <br><span class="col">dept_name</span> <span class="fn">VARCHAR</span>(40) NOT NULL UNIQUE</br>
+    <br><span class="kw">);</span></br>
+
+  <br><h4>table dept_emp</h4>
+    <br><span class="kw">CREATE TABLE employee.dept_emp (</span></br>
+    <br><span class="col">emp_no</span> <span class="fn">INT</span> NOT NULL,</br>
+    <br><span class="col">dept_no</span> <span class="fn">CHAR</span>(4) NOT NULL,</br>
+    <br><span class="col">from_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="col">to_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="kw">PRIMARY KEY (emp_no, dept_no),</span></br>
+    <br><span class="kw">FOREIGN KEY (emp_no) REFERENCES employee.employees(emp_no),</span></br>
+    <br><span class="kw">FOREIGN KEY (dept_no) REFERENCES employee.departments(dept_no)</span></br>
+    <br><span class="kw">);</span></br>
+    </br>
+    
+  <br><h4>table dept_manager</h4>
+    <br><span class="kw">CREATE TABLE employee.dept_manager (</span></br>
+    <br><span class="col">dept_no</span> <span class="fn">CHAR</span>(4) NOT NULL,</br>
+    <br><span class="col">emp_no</span> <span class="fn">INT</span> NOT NULL,</br>
+    <br><span class="col">from_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="col">to_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="kw">PRIMARY KEY (dept_no, emp_no),</br>
+    <br><span class="kw">FOREIGN KEY (emp_no) REFERENCES employee.employees(emp_no),</br>
+    <br><span class="kw">FOREIGN KEY (dept_no) REFERENCES employee.departments(dept_no)</br>
+    <br><span class="kw">);</span></br>
+
+  <br><h4>table salaries</h4>
+    <br><span class="kw">CREATE TABLE employee.salaries (</span></br>
+    <br><span class="col">emp_no</span> <span class="fn">INT</span> NOT NULL,</br>
+    <br><span class="col">salary</span> <span class="fn">INT</span> NOT NULL,</br>
+    <br><span class="col">from_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="col">to_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="kw">PRIMARY KEY (emp_no, from_date),</br>
+    <br><br class="kw">FOREIGN KEY (emp_no) REFERENCES employee.employees(emp_no)</br>
+    <br><span class="kw">);</span></br>
+
+  <br><h4>table titles</h4>
+    <br><span class="kw">CREATE TABLE employee.titles (</span></br>
+    <br><span class="col">emp_no</span> <span class="fn">INT</span> NOT NULL,</br>
+    <br><span class="col">title</span> <span class="fn">VARCHAR</span>(50) NOT NULL,</br>
+    <br><span class="col">from_date</span> <span class="fn">DATE</span> NOT NULL,</br>
+    <br><span class="col">to_date</span> <span class="fn">DATE</span>,</br>
+    <br><span class="kw">PRIMARY KEY (emp_no, title, from_date),</br>
+    <br><br class="kw">FOREIGN KEY (emp_no) REFERENCES employee.employees(emp_no)</br>
+    <br><span class="kw">);</span></br>
+</br>
+
+<!-- ===== DDL ===== -->
+<div class="section" id="ddl">
+  <div class="section-title">DDL — Data Definition Language (Lengkap)</div>
+  <p class="desc">DDL adalah perintah SQL untuk mendefinisikan dan mengelola struktur objek database (tabel, view, index, dll). Perubahan DDL bersifat auto-commit (tidak perlu COMMIT manual).</p>
+
+  <table class="table">
+    <thead><tr><th>Perintah</th><th>Fungsi</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td>CREATE</td><td>Membuat objek baru</td><td>TABLE, VIEW, INDEX, DATABASE, SEQUENCE</td></tr>
+      <tr><td>ALTER</td><td>Memodifikasi objek</td><td>Tambah/hapus/ubah kolom, rename</td></tr>
+      <tr><td>DROP</td><td>Menghapus objek</td><td>Permanen, tidak bisa di-rollback</td></tr>
+      <tr><td>TRUNCATE</td><td>Hapus semua data</td><td>Lebih cepat dari DELETE, DDL bukan DML</td></tr>
+      <tr><td>RENAME</td><td>Ganti nama objek</td><td>Rename tabel atau kolom</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-subtitle">CREATE — Semua Variasi</div>
+  <pre data-lang="SQL">
+<span class="cm">-- CREATE TABLE dasar</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">nama_tabel</span> (
+    <span class="col">kolom1</span> tipe_data <span class="kw">constraint</span>,
+    <span class="col">kolom2</span> tipe_data
+);
+
+<span class="cm">-- CREATE TABLE dengan semua constraint</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">pegawai</span> (
+    <span class="col">id</span>         <span class="fn">INT</span>          <span class="kw">PRIMARY KEY AUTO_INCREMENT</span>,
+    <span class="col">nik</span>        <span class="fn">VARCHAR</span>(<span class="num">20</span>)  <span class="kw">UNIQUE NOT NULL</span>,
+    <span class="col">nama</span>       <span class="fn">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+    <span class="col">gaji</span>       <span class="fn">DECIMAL</span>(<span class="num">12</span>,<span class="num">2</span>) <span class="kw">DEFAULT</span> <span class="num">0</span>,
+    <span class="col">status</span>     <span class="fn">ENUM</span>(<span class="str">'aktif'</span>,<span class="str">'nonaktif'</span>) <span class="kw">DEFAULT</span> <span class="str">'aktif'</span>,
+    <span class="col">dept_id</span>    <span class="fn">INT</span>,
+    <span class="col">created_at</span> <span class="fn">TIMESTAMP</span>    <span class="kw">DEFAULT CURRENT_TIMESTAMP</span>,
+    <span class="kw">CONSTRAINT</span> chk_gaji <span class="kw">CHECK</span> (<span class="col">gaji</span> <span class="op">>=</span> <span class="num">0</span>),
+    <span class="kw">FOREIGN KEY</span> (<span class="col">dept_id</span>) <span class="kw">REFERENCES</span> <span class="tb">departemen</span>(<span class="col">id</span>)
+);
+
+<span class="cm">-- CREATE TABLE AS (copy dari hasil SELECT)</span>
+<span class="kw">CREATE TABLE</span> <span class="tb">backup_karyawan</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">pegawai</span> <span class="kw">WHERE</span> <span class="col">status</span> <span class="op">=</span> <span class="str">'aktif'</span>;
+
+<span class="cm">-- CREATE VIEW</span>
+<span class="kw">CREATE VIEW</span> <span class="tb">v_karyawan_aktif</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="col">nama</span>, <span class="col">gaji</span>, <span class="col">dept_id</span>
+<span class="kw">FROM</span> <span class="tb">pegawai</span>
+<span class="kw">WHERE</span> <span class="col">status</span> <span class="op">=</span> <span class="str">'aktif'</span>;
+
+<span class="cm">-- CREATE INDEX</span>
+<span class="kw">CREATE INDEX</span> <span class="col">idx_nama</span> <span class="kw">ON</span> <span class="tb">pegawai</span>(<span class="col">nama</span>);
+<span class="kw">CREATE UNIQUE INDEX</span> <span class="col">idx_nik</span> <span class="kw">ON</span> <span class="tb">pegawai</span>(<span class="col">nik</span>);
+
+<span class="cm">-- CREATE SEQUENCE (Oracle)</span>
+<span class="kw">CREATE SEQUENCE</span> <span class="col">seq_pegawai</span>
+    <span class="kw">START WITH</span>    <span class="num">1</span>
+    <span class="kw">INCREMENT BY</span>  <span class="num">1</span>
+    <span class="kw">MAXVALUE</span>      <span class="num">999999</span>
+    <span class="kw">NOCYCLE</span>;</pre>
+
+  <div class="section-subtitle">ALTER — Modifikasi Tabel</div>
+  <pre data-lang="SQL">
+<span class="cm">-- Tambah kolom baru</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">ADD</span> <span class="col">email</span> <span class="fn">VARCHAR</span>(<span class="num">200</span>);
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">ADD</span> (<span class="col">email</span> <span class="fn">VARCHAR</span>(<span class="num">200</span>), <span class="col">telp</span> <span class="fn">VARCHAR</span>(<span class="num">20</span>)); <span class="cm">-- Oracle</span>
+
+<span class="cm">-- Ubah tipe data kolom</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">MODIFY</span> <span class="col">nama</span> <span class="fn">VARCHAR</span>(<span class="num">200</span>);         <span class="cm">-- MySQL</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">MODIFY</span> (<span class="col">nama</span> <span class="fn">VARCHAR2</span>(<span class="num">200</span>));       <span class="cm">-- Oracle</span>
+
+<span class="cm">-- Rename kolom</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">RENAME COLUMN</span> <span class="col">nama</span> <span class="kw">TO</span> <span class="col">full_name</span>;
+
+<span class="cm">-- Hapus kolom</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">DROP COLUMN</span> <span class="col">email</span>;
+
+<span class="cm">-- Tambah constraint</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">ADD CONSTRAINT</span> <span class="col">uk_email</span> <span class="kw">UNIQUE</span>(<span class="col">email</span>);
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">ADD CONSTRAINT</span> <span class="col">fk_dept</span>
+    <span class="kw">FOREIGN KEY</span>(<span class="col">dept_id</span>) <span class="kw">REFERENCES</span> <span class="tb">departemen</span>(<span class="col">id</span>);
+
+<span class="cm">-- Hapus constraint</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">DROP CONSTRAINT</span> <span class="col">uk_email</span>;
+
+<span class="cm">-- Rename tabel</span>
+<span class="kw">ALTER TABLE</span> <span class="tb">pegawai</span> <span class="kw">RENAME TO</span> <span class="tb">karyawan</span>;</pre>
+
+  <div class="section-subtitle">DROP & TRUNCATE</div>
+  <pre data-lang="SQL">
+<span class="cm">-- DROP TABLE (hapus tabel beserta data)</span>
+<span class="kw">DROP TABLE</span> <span class="tb">nama_tabel</span>;
+<span class="kw">DROP TABLE IF EXISTS</span> <span class="tb">nama_tabel</span>;                    <span class="cm">-- MySQL</span>
+<span class="kw">DROP TABLE</span> <span class="tb">nama_tabel</span> <span class="kw">CASCADE CONSTRAINTS</span>;         <span class="cm">-- Oracle</span>
+
+<span class="cm">-- DROP VIEW</span>
+<span class="kw">DROP VIEW</span> <span class="tb">v_karyawan_aktif</span>;
+
+<span class="cm">-- DROP INDEX</span>
+<span class="kw">DROP INDEX</span> <span class="col">idx_nama</span>;
+
+<span class="cm">-- TRUNCATE (hapus semua data, struktur tetap)</span>
+<span class="kw">TRUNCATE TABLE</span> <span class="tb">nama_tabel</span>;
+<span class="cm">-- TRUNCATE lebih cepat dari DELETE tanpa WHERE
+-- TRUNCATE tidak bisa di-rollback (DDL)</span></pre>
+</div>
+
+<hr class="divider">
+
+<!-- ===== DML ===== -->
+<div class="section" id="dml">
+  <div class="section-title">DML — Data Manipulation Language (Lengkap)</div>
+  <p class="desc">DML adalah perintah SQL untuk mengelola DATA di dalam tabel. Semua DML bisa di-ROLLBACK sebelum COMMIT.</p>
+
+  <table class="table">
+    <thead><tr><th>Perintah</th><th>Fungsi</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td>SELECT</td><td>Mengambil/membaca data</td><td>Paling sering digunakan</td></tr>
+      <tr><td>INSERT</td><td>Menambah data baru</td><td>Satu atau banyak baris</td></tr>
+      <tr><td>UPDATE</td><td>Mengubah data</td><td>Harus pakai WHERE!</td></tr>
+      <tr><td>DELETE</td><td>Menghapus data</td><td>Harus pakai WHERE!</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-subtitle">SELECT — Semua Variasi (Paling Penting)</div>
+  <pre data-lang="SQL">
+<span class="cm">-- SELECT dasar</span>
+<span class="kw">SELECT</span> <span class="col">kolom1</span>, <span class="col">kolom2</span> <span class="kw">FROM</span> <span class="tb">tabel</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">tabel</span>;
+
+<span class="cm">-- SELECT dengan alias</span>
+<span class="kw">SELECT</span> <span class="col">first_name</span> <span class="kw">AS</span> nama, <span class="col">salary</span> <span class="kw">AS</span> gaji <span class="kw">FROM</span> <span class="tb">employees</span>;
+
+<span class="cm">-- SELECT DISTINCT (hapus duplikat)</span>
+<span class="kw">SELECT DISTINCT</span> <span class="col">dept_no</span> <span class="kw">FROM</span> <span class="tb">dept_emp</span>;
+
+<span class="cm">-- SELECT dengan WHERE</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span>
+<span class="kw">WHERE</span> <span class="col">gender</span> <span class="op">=</span> <span class="str">'F'</span> <span class="kw">AND</span> <span class="col">hire_date</span> <span class="op">></span> <span class="str">'2015-01-01'</span>;
+
+<span class="cm">-- SELECT ORDER BY</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">salaries</span> <span class="kw">ORDER BY</span> <span class="col">salary</span> <span class="kw">DESC</span>;
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span> <span class="kw">ORDER BY</span> <span class="col">last_name</span> <span class="kw">ASC</span>, <span class="col">first_name</span> <span class="kw">ASC</span>;
+
+<span class="cm">-- SELECT LIMIT (MySQL) / ROWNUM (Oracle)</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span> <span class="kw">LIMIT</span> <span class="num">10</span>;                    <span class="cm">-- MySQL</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span> <span class="kw">WHERE ROWNUM</span> <span class="op"><=</span> <span class="num">10</span>;          <span class="cm">-- Oracle</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span> <span class="kw">FETCH FIRST</span> <span class="num">10</span> <span class="kw">ROWS ONLY</span>;   <span class="cm">-- Oracle 12c+</span>
+
+<span class="cm">-- SELECT dengan GROUP BY dan HAVING</span>
+<span class="kw">SELECT</span> 
+    <span class="col">dept_no</span>,
+    <span class="fn">COUNT</span>(<span class="op">*</span>)    <span class="kw">AS</span> jumlah_karyawan,
+    <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw">AS</span> rata_gaji
+<span class="kw">FROM</span> <span class="tb">dept_emp</span>
+<span class="kw">JOIN</span> <span class="tb">salaries</span> <span class="kw">USING</span> (<span class="col">emp_no</span>)
+<span class="kw">GROUP BY</span> <span class="col">dept_no</span>
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(<span class="op">*</span>) <span class="op">></span> <span class="num">2</span>
+<span class="kw">ORDER BY</span> rata_gaji <span class="kw">DESC</span>;</pre>
+
+  <div class="section-subtitle">INSERT — Semua Variasi</div>
+  <pre data-lang="SQL">
+<span class="cm">-- INSERT satu baris</span>
+<span class="kw">INSERT INTO</span> <span class="tb">employees</span> (<span class="col">emp_no</span>, <span class="col">first_name</span>, <span class="col">last_name</span>, <span class="col">gender</span>, <span class="col">birth_date</span>, <span class="col">hire_date</span>)
+<span class="kw">VALUES</span> (<span class="num">10006</span>, <span class="str">'Dewi'</span>, <span class="str">'Sartika'</span>, <span class="str">'F'</span>, <span class="str">'1995-08-17'</span>, <span class="str">'2020-01-02'</span>);
+
+<span class="cm">-- INSERT banyak baris sekaligus (MySQL)</span>
+<span class="kw">INSERT INTO</span> <span class="tb">departments</span> (<span class="col">dept_no</span>, <span class="col">dept_name</span>)
+<span class="kw">VALUES</span>
+  (<span class="str">'D006'</span>, <span class="str">'Legal'</span>),
+  (<span class="str">'D007'</span>, <span class="str">'IT Support'</span>),
+  (<span class="str">'D008'</span>, <span class="str">'Procurement'</span>);
+
+<span class="cm">-- INSERT dari SELECT (copy data)</span>
+<span class="kw">INSERT INTO</span> <span class="tb">backup_employees</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span>
+<span class="kw">WHERE</span> <span class="col">hire_date</span> <span class="op"><</span> <span class="str">'2015-01-01'</span>;</pre>
+
+  <div class="section-subtitle">UPDATE — Semua Variasi</div>
+  <pre data-lang="SQL">
+<span class="cm">-- UPDATE satu kolom</span>
+<span class="kw">UPDATE</span> <span class="tb">salaries</span>
+<span class="kw">SET</span> <span class="col">salary</span> <span class="op">=</span> <span class="num">9000000</span>
+<span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="op">=</span> <span class="num">10001</span>;
+
+<span class="cm">-- UPDATE banyak kolom</span>
+<span class="kw">UPDATE</span> <span class="tb">employees</span>
+<span class="kw">SET</span> 
+    <span class="col">first_name</span> <span class="op">=</span> <span class="str">'Ahmad Baru'</span>,
+    <span class="col">last_name</span>  <span class="op">=</span> <span class="str">'Santoso Jr'</span>
+<span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="op">=</span> <span class="num">10001</span>;
+
+<span class="cm">-- UPDATE dengan perhitungan</span>
+<span class="kw">UPDATE</span> <span class="tb">salaries</span>
+<span class="kw">SET</span> <span class="col">salary</span> <span class="op">=</span> <span class="col">salary</span> <span class="op">*</span> <span class="num">1.10</span>  <span class="cm">-- naik 10%</span>
+<span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">dept_emp</span>
+    <span class="kw">WHERE</span> <span class="col">dept_no</span> <span class="op">=</span> <span class="str">'D001'</span>
+);</pre>
+
+  <div class="section-subtitle">DELETE — Semua Variasi</div>
+  <pre data-lang="SQL">
+<span class="cm">-- DELETE satu baris</span>
+<span class="kw">DELETE FROM</span> <span class="tb">employees</span> <span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="op">=</span> <span class="num">10006</span>;
+
+<span class="cm">-- DELETE dengan kondisi</span>
+<span class="kw">DELETE FROM</span> <span class="tb">salaries</span>
+<span class="kw">WHERE</span> <span class="col">to_date</span> <span class="op"><</span> <span class="fn">CURDATE</span>();  <span class="cm">-- hapus gaji yang sudah kedaluwarsa</span>
+
+<span class="cm">-- DELETE dengan subquery</span>
+<span class="kw">DELETE FROM</span> <span class="tb">dept_emp</span>
+<span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="kw">NOT IN</span> (
+    <span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">employees</span>
+);</pre>
+</div>
+
+<hr class="divider">
+
+<!-- ===== DCL & TCL ===== -->
+<div class="section" id="dcl-tcl">
+  <div class="section-title">DCL & TCL — Data Control & Transaction Control</div>
+  <div class="grid2">
+    <div>
+      <p class="desc">DCL (Data Control Language): Mengatur hak akses pengguna ke database.</p>
+      <pre data-lang="SQL">
+<span class="cm">-- GRANT: memberikan hak akses</span>
+<span class="kw">GRANT</span> <span class="kw">SELECT</span>, <span class="kw">INSERT</span> <span class="kw">ON</span> <span class="tb">employees</span> <span class="kw">TO</span> user1;
+<span class="kw">GRANT ALL PRIVILEGES ON</span> <span class="tb">employees</span> <span class="kw">TO</span> user1;
+<span class="kw">GRANT CONNECT</span>, <span class="kw">RESOURCE TO</span> user1;
+<span class="kw">GRANT SELECT ON ALL TABLES IN SCHEMA</span> public <span class="kw">TO</span> user1;
+
+<span class="cm">-- REVOKE: mencabut hak akses</span>
+<span class="kw">REVOKE</span> <span class="kw">INSERT ON</span> <span class="tb">employees</span> <span class="kw">FROM</span> user1;
+<span class="kw">REVOKE ALL PRIVILEGES ON</span> <span class="tb">employees</span> <span class="kw">FROM</span> user1;
+
+<span class="cm">-- CREATE USER (Oracle)</span>
+<span class="kw">CREATE USER</span> user1 <span class="kw">IDENTIFIED BY</span> <span class="str">'password123'</span>;
+<span class="kw">ALTER USER</span> user1 <span class="kw">QUOTA UNLIMITED ON</span> users;
+
+<span class="cm">-- CREATE ROLE</span>
+<span class="kw">CREATE ROLE</span> role_hr;
+<span class="kw">GRANT SELECT ON</span> <span class="tb">employees</span> <span class="kw">TO</span> role_hr;
+<span class="kw">GRANT</span> role_hr <span class="kw">TO</span> user1;</pre>
+    </div>
+    <div>
+      <p class="desc">TCL (Transaction Control Language): Mengontrol transaksi data (ACID).</p>
+      <pre data-lang="SQL">
+<span class="cm">-- COMMIT: simpan semua perubahan permanen</span>
+<span class="kw">BEGIN</span>;
+    <span class="kw">INSERT INTO</span> <span class="tb">employees</span> ... ;
+    <span class="kw">UPDATE</span> <span class="tb">salaries</span> ... ;
+<span class="kw">COMMIT</span>;
+
+<span class="cm">-- ROLLBACK: batalkan semua perubahan</span>
+<span class="kw">BEGIN</span>;
+    <span class="kw">DELETE FROM</span> <span class="tb">employees</span> <span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="op">=</span> <span class="num">10001</span>;
+<span class="kw">ROLLBACK</span>;  <span class="cm">-- data kembali seperti semula</span>
+
+<span class="cm">-- SAVEPOINT: titik simpan dalam transaksi</span>
+<span class="kw">BEGIN</span>;
+    <span class="kw">INSERT INTO</span> <span class="tb">employees</span> ... ;
+    <span class="kw">SAVEPOINT</span> sp1;
+    
+    <span class="kw">UPDATE</span> <span class="tb">salaries</span> ... ;
+    <span class="kw">SAVEPOINT</span> sp2;
+    
+    <span class="kw">DELETE FROM</span> ... ; <span class="cm">-- salah!</span>
+    <span class="kw">ROLLBACK TO</span> sp2; <span class="cm">-- balik ke sp2, INSERT+UPDATE tetap</span>
+<span class="kw">COMMIT</span>;
+
+<span class="cm">-- RELEASE SAVEPOINT</span>
+<span class="kw">RELEASE SAVEPOINT</span> sp1;</pre>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ===== QUERY LANJUTAN ===== -->
+<div class="section" id="query">
+  <div class="section-title">Query Lanjutan — JOIN, Subquery, Window Function, dll</div>
+
+  <div class="section-subtitle">JOIN — Semua Jenis</div>
+  <pre data-lang="SQL">
+<span class="cm">-- INNER JOIN: hanya data yang cocok di kedua tabel</span>
+<span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">d</span>.<span class="col">dept_name</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">INNER JOIN</span> <span class="tb">dept_emp</span> <span class="col">de</span> <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>
+<span class="kw">INNER JOIN</span> <span class="tb">departments</span> <span class="col">d</span> <span class="kw">ON</span> <span class="col">de</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="col">d</span>.<span class="col">dept_no</span>;
+
+<span class="cm">-- LEFT JOIN: semua dari tabel kiri + yang cocok dari kanan</span>
+<span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">de</span>.<span class="col">dept_no</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">LEFT JOIN</span> <span class="tb">dept_emp</span> <span class="col">de</span> <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span> <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>;
+
+<span class="cm">-- RIGHT JOIN: semua dari tabel kanan + yang cocok dari kiri</span>
+<span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">d</span>.<span class="col">dept_name</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">RIGHT JOIN</span> <span class="tb">dept_emp</span> <span class="col">de</span>    <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>
+<span class="kw">RIGHT JOIN</span> <span class="tb">departments</span> <span class="col">d</span> <span class="kw">ON</span> <span class="col">de</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="col">d</span>.<span class="col">dept_no</span>;
+
+<span class="cm">-- FULL OUTER JOIN: semua data dari kedua tabel</span>
+<span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">d</span>.<span class="col">dept_name</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">FULL OUTER JOIN</span> <span class="tb">dept_emp</span> <span class="col">de</span> <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span> <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>;
+
+<span class="cm">-- SELF JOIN: join tabel dengan dirinya sendiri</span>
+<span class="kw">SELECT</span> 
+    <span class="col">a</span>.<span class="col">emp_no</span>    <span class="kw">AS</span> karyawan,
+    <span class="col">b</span>.<span class="col">emp_no</span>    <span class="kw">AS</span> manajer
+<span class="kw">FROM</span> <span class="tb">dept_manager</span> <span class="col">a</span>
+<span class="kw">JOIN</span> <span class="tb">dept_manager</span> <span class="col">b</span> <span class="kw">ON</span> <span class="col">a</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="col">b</span>.<span class="col">dept_no</span>
+<span class="kw">WHERE</span> <span class="col">a</span>.<span class="col">emp_no</span> <span class="op">!=</span> <span class="col">b</span>.<span class="col">emp_no</span>;
+
+<span class="cm">-- CROSS JOIN: hasil perkalian kartesian (semua kombinasi)</span>
+<span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">d</span>.<span class="col">dept_name</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">CROSS JOIN</span> <span class="tb">departments</span> <span class="col">d</span>;</pre>
+
+  <div class="section-subtitle">WHERE — Semua Operator</div>
+  <pre data-lang="SQL">
+<span class="cm">-- Operator perbandingan</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op">=</span>  <span class="num">8000000</span>    <span class="cm">-- sama dengan</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op">!=</span> <span class="num">8000000</span>    <span class="cm">-- tidak sama dengan  (&lt;&gt; juga bisa)</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op">></span>  <span class="num">8000000</span>    <span class="cm">-- lebih besar</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op">>=</span> <span class="num">8000000</span>    <span class="cm">-- lebih besar atau sama</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op"><</span>  <span class="num">8000000</span>    <span class="cm">-- lebih kecil</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op"><=</span> <span class="num">8000000</span>    <span class="cm">-- lebih kecil atau sama</span>
+
+<span class="cm">-- BETWEEN (rentang nilai)</span>
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="kw">BETWEEN</span> <span class="num">5000000</span> <span class="kw">AND</span> <span class="num">10000000</span>
+
+<span class="cm">-- IN (nilai dalam daftar)</span>
+<span class="kw">WHERE</span> <span class="col">dept_no</span> <span class="kw">IN</span> (<span class="str">'D001'</span>, <span class="str">'D002'</span>, <span class="str">'D003'</span>)
+<span class="kw">WHERE</span> <span class="col">emp_no</span>  <span class="kw">NOT IN</span> (<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">dept_manager</span>)
+
+<span class="cm">-- LIKE (pattern matching)</span>
+<span class="kw">WHERE</span> <span class="col">first_name</span> <span class="kw">LIKE</span> <span class="str">'A%'</span>        <span class="cm">-- dimulai huruf A</span>
+<span class="kw">WHERE</span> <span class="col">first_name</span> <span class="kw">LIKE</span> <span class="str">'%mad%'</span>     <span class="cm">-- mengandung 'mad'</span>
+<span class="kw">WHERE</span> <span class="col">first_name</span> <span class="kw">LIKE</span> <span class="str">'_udi'</span>      <span class="cm">-- _ = tepat satu karakter</span>
+
+<span class="cm">-- IS NULL / IS NOT NULL</span>
+<span class="kw">WHERE</span> <span class="col">to_date</span> <span class="kw">IS NULL</span>
+<span class="kw">WHERE</span> <span class="col">to_date</span> <span class="kw">IS NOT NULL</span>
+
+<span class="cm">-- EXISTS / NOT EXISTS</span>
+<span class="kw">WHERE EXISTS</span> (<span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> <span class="tb">dept_manager</span> <span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="op">=</span> <span class="col">e</span>.<span class="col">emp_no</span>)</pre>
+
+  <div class="section-subtitle">Subquery (Query dalam Query)</div>
+  <pre data-lang="SQL">
+<span class="cm">-- Subquery di WHERE</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">employees</span>
+<span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="kw">IN</span> (
+    <span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">salaries</span>
+    <span class="kw">WHERE</span> <span class="col">salary</span> <span class="op">></span> <span class="num">10000000</span>
+);
+
+<span class="cm">-- Subquery di FROM (derived table)</span>
+<span class="kw">SELECT</span> <span class="col">avg_gaji</span>.<span class="col">dept_no</span>, <span class="col">avg_gaji</span>.<span class="col">rata</span>
+<span class="kw">FROM</span> (
+    <span class="kw">SELECT</span> <span class="col">de</span>.<span class="col">dept_no</span>, <span class="fn">AVG</span>(<span class="col">s</span>.<span class="col">salary</span>) <span class="kw">AS</span> rata
+    <span class="kw">FROM</span> <span class="tb">dept_emp</span> <span class="col">de</span>
+    <span class="kw">JOIN</span> <span class="tb">salaries</span> <span class="col">s</span> <span class="kw">ON</span> <span class="col">de</span>.<span class="col">emp_no</span> <span class="op">=</span> <span class="col">s</span>.<span class="col">emp_no</span>
+    <span class="kw">GROUP BY</span> <span class="col">de</span>.<span class="col">dept_no</span>
+) <span class="kw">AS</span> avg_gaji
+<span class="kw">WHERE</span> <span class="col">avg_gaji</span>.<span class="col">rata</span> <span class="op">></span> <span class="num">8000000</span>;
+
+<span class="cm">-- Correlated Subquery (referensi tabel luar)</span>
+<span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">e</span>.<span class="col">last_name</span>
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">WHERE</span> (<span class="kw">SELECT</span> <span class="fn">MAX</span>(<span class="col">salary</span>) <span class="kw">FROM</span> <span class="tb">salaries</span> <span class="kw">WHERE</span> <span class="col">emp_no</span> <span class="op">=</span> <span class="col">e</span>.<span class="col">emp_no</span>)
+    <span class="op">></span> (<span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw">FROM</span> <span class="tb">salaries</span>);</pre>
+
+  <div class="section-subtitle">UNION, INTERSECT, EXCEPT</div>
+  <pre data-lang="SQL">
+<span class="cm">-- UNION: gabungkan hasil (hapus duplikat)</span>
+<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">dept_manager</span>
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">dept_emp</span>;
+
+<span class="cm">-- UNION ALL: gabungkan termasuk duplikat (lebih cepat)</span>
+<span class="kw">SELECT</span> <span class="col">dept_no</span>, <span class="str">'Manager'</span> <span class="kw">AS</span> role <span class="kw">FROM</span> <span class="tb">dept_manager</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="col">dept_no</span>, <span class="str">'Staff'</span>   <span class="kw">AS</span> role <span class="kw">FROM</span> <span class="tb">dept_emp</span>;
+
+<span class="cm">-- INTERSECT: hanya yang ada di keduanya</span>
+<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">dept_manager</span>
+<span class="kw">INTERSECT</span>
+<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">salaries</span>;
+
+<span class="cm">-- EXCEPT/MINUS: ada di kiri tapi tidak di kanan</span>
+<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">employees</span>
+<span class="kw">EXCEPT</span>  <span class="cm">-- atau MINUS di Oracle</span>
+<span class="kw">SELECT</span> <span class="col">emp_no</span> <span class="kw">FROM</span> <span class="tb">dept_manager</span>;</pre>
+
+  <div class="section-subtitle">Window Function (Fungsi Analitik)</div>
+  <pre data-lang="SQL">
+<span class="cm">-- ROW_NUMBER: nomor urut per grup</span>
+<span class="kw">SELECT</span>
+    <span class="col">emp_no</span>, <span class="col">dept_no</span>, <span class="col">salary</span>,
+    <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> <span class="col">dept_no</span> <span class="kw">ORDER BY</span> <span class="col">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> ranking
+<span class="kw">FROM</span> <span class="tb">dept_emp</span> <span class="kw">JOIN</span> <span class="tb">salaries</span> <span class="kw">USING</span>(<span class="col">emp_no</span>);
+
+<span class="cm">-- RANK & DENSE_RANK</span>
+<span class="kw">SELECT</span>
+    <span class="col">emp_no</span>, <span class="col">salary</span>,
+    <span class="fn">RANK</span>()       <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> rank_gaji,
+    <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> dense_rank_gaji
+<span class="kw">FROM</span> <span class="tb">salaries</span>;
+
+<span class="cm">-- LAG & LEAD (nilai baris sebelum/sesudah)</span>
+<span class="kw">SELECT</span>
+    <span class="col">emp_no</span>, <span class="col">salary</span>,
+    <span class="fn">LAG</span>(<span class="col">salary</span>)  <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> <span class="col">emp_no</span> <span class="kw">ORDER BY</span> <span class="col">from_date</span>) <span class="kw">AS</span> gaji_sebelumnya,
+    <span class="fn">LEAD</span>(<span class="col">salary</span>) <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> <span class="col">emp_no</span> <span class="kw">ORDER BY</span> <span class="col">from_date</span>) <span class="kw">AS</span> gaji_berikutnya
+<span class="kw">FROM</span> <span class="tb">salaries</span>;
+
+<span class="cm">-- Running Total (kumulatif)</span>
+<span class="kw">SELECT</span>
+    <span class="col">emp_no</span>, <span class="col">salary</span>,
+    <span class="fn">SUM</span>(<span class="col">salary</span>) <span class="kw">OVER</span> (<span class="kw">ORDER BY</span> <span class="col">emp_no</span> <span class="kw">ROWS UNBOUNDED PRECEDING</span>) <span class="kw">AS</span> total_kumulatif
+<span class="kw">FROM</span> <span class="tb">salaries</span>;</pre>
+
+  <div class="section-subtitle">CTE — Common Table Expression</div>
+  <pre data-lang="SQL">
+<span class="cm">-- CTE sederhana</span>
+<span class="kw">WITH</span> karyawan_engineering <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> <span class="col">e</span>.<span class="col">emp_no</span>, <span class="col">e</span>.<span class="col">first_name</span>, <span class="col">s</span>.<span class="col">salary</span>
+    <span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+    <span class="kw">JOIN</span> <span class="tb">dept_emp</span> <span class="col">de</span> <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>
+    <span class="kw">JOIN</span> <span class="tb">salaries</span> <span class="col">s</span>  <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">s</span>.<span class="col">emp_no</span>
+    <span class="kw">WHERE</span> <span class="col">de</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="str">'D001'</span>
+)
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> karyawan_engineering
+<span class="kw">WHERE</span> <span class="col">salary</span> <span class="op">></span> <span class="num">8000000</span>;
+
+<span class="cm">-- Multiple CTE</span>
+<span class="kw">WITH</span>
+    gaji_max <span class="kw">AS</span> (<span class="kw">SELECT</span> <span class="col">dept_no</span>, <span class="fn">MAX</span>(<span class="col">salary</span>) <span class="kw">AS</span> max_salary
+                 <span class="kw">FROM</span> <span class="tb">dept_emp</span> <span class="kw">JOIN</span> <span class="tb">salaries</span> <span class="kw">USING</span>(<span class="col">emp_no</span>)
+                 <span class="kw">GROUP BY</span> <span class="col">dept_no</span>),
+    dept_info <span class="kw">AS</span> (<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tb">departments</span>)
+<span class="kw">SELECT</span> <span class="col">di</span>.<span class="col">dept_name</span>, <span class="col">gm</span>.<span class="col">max_salary</span>
+<span class="kw">FROM</span> dept_info <span class="col">di</span>
+<span class="kw">JOIN</span> gaji_max <span class="col">gm</span> <span class="kw">ON</span> <span class="col">di</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="col">gm</span>.<span class="col">dept_no</span>;</pre>
+</div>
+
+<hr class="divider">
+
+<!-- ===== FUNCTIONS ===== -->
+<div class="section" id="functions">
+  <div class="section-title">SQL Functions — Semua Fungsi Bawaan</div>
+
+  <div class="section-subtitle">Aggregate Functions</div>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span>
+    <span class="fn">COUNT</span>(<span class="op">*</span>)           <span class="kw">AS</span> total_baris,
+    <span class="fn">COUNT</span>(<span class="col">salary</span>)     <span class="kw">AS</span> total_non_null,
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> <span class="col">dept_no</span>) <span class="kw">AS</span> jumlah_dept_unik,
+    <span class="fn">SUM</span>(<span class="col">salary</span>)       <span class="kw">AS</span> total_gaji,
+    <span class="fn">AVG</span>(<span class="col">salary</span>)       <span class="kw">AS</span> rata_gaji,
+    <span class="fn">MAX</span>(<span class="col">salary</span>)       <span class="kw">AS</span> gaji_tertinggi,
+    <span class="fn">MIN</span>(<span class="col">salary</span>)       <span class="kw">AS</span> gaji_terendah
+<span class="kw">FROM</span> <span class="tb">salaries</span>;</pre>
+
+  <div class="section-subtitle">String Functions</div>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span>
+    <span class="fn">UPPER</span>(<span class="col">first_name</span>)                        <span class="cm">-- AHMAD</span>
+    <span class="fn">LOWER</span>(<span class="col">first_name</span>)                        <span class="cm">-- ahmad</span>
+    <span class="fn">LENGTH</span>(<span class="col">first_name</span>)                       <span class="cm">-- jumlah karakter</span>
+    <span class="fn">CONCAT</span>(<span class="col">first_name</span>, <span class="str">' '</span>, <span class="col">last_name</span>)      <span class="cm">-- Ahmad Santoso</span>
+    <span class="fn">SUBSTR</span>(<span class="col">first_name</span>, <span class="num">1</span>, <span class="num">3</span>)               <span class="cm">-- 3 karakter pertama</span>
+    <span class="fn">TRIM</span>(<span class="col">first_name</span>)                         <span class="cm">-- hapus spasi kiri-kanan</span>
+    <span class="fn">LTRIM</span>(<span class="col">first_name</span>)                        <span class="cm">-- hapus spasi kiri</span>
+    <span class="fn">RTRIM</span>(<span class="col">first_name</span>)                        <span class="cm">-- hapus spasi kanan</span>
+    <span class="fn">REPLACE</span>(<span class="col">first_name</span>, <span class="str">'a'</span>, <span class="str">'@'</span>)           <span class="cm">-- ganti karakter</span>
+    <span class="fn">INSTR</span>(<span class="col">first_name</span>, <span class="str">'a'</span>)                  <span class="cm">-- posisi karakter</span>
+    <span class="fn">LPAD</span>(<span class="col">emp_no</span>, <span class="num">6</span>, <span class="str">'0'</span>)                    <span class="cm">-- 010001</span>
+    <span class="fn">RPAD</span>(<span class="col">first_name</span>, <span class="num">20</span>, <span class="str">'-'</span>)               <span class="cm">-- Ahmad-----------</span>
+<span class="kw">FROM</span> <span class="tb">employees</span>;</pre>
+
+  <div class="section-subtitle">Date/Time Functions</div>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span>
+    <span class="fn">SYSDATE</span>                                   <span class="cm">-- tanggal+waktu sekarang (Oracle)</span>
+    <span class="fn">CURDATE</span>()                                 <span class="cm">-- tanggal sekarang (MySQL)</span>
+    <span class="fn">NOW</span>()                                     <span class="cm">-- datetime sekarang (MySQL)</span>
+    <span class="fn">YEAR</span>(<span class="col">hire_date</span>)                          <span class="cm">-- ambil tahun</span>
+    <span class="fn">MONTH</span>(<span class="col">hire_date</span>)                         <span class="cm">-- ambil bulan</span>
+    <span class="fn">DAY</span>(<span class="col">hire_date</span>)                           <span class="cm">-- ambil hari</span>
+    <span class="fn">DATEDIFF</span>(<span class="fn">CURDATE</span>(), <span class="col">hire_date</span>)          <span class="cm">-- selisih hari (MySQL)</span>
+    <span class="fn">MONTHS_BETWEEN</span>(<span class="fn">SYSDATE</span>, <span class="col">hire_date</span>)      <span class="cm">-- selisih bulan (Oracle)</span>
+    <span class="fn">DATE_FORMAT</span>(<span class="col">hire_date</span>, <span class="str">'%d/%m/%Y'</span>)      <span class="cm">-- format tanggal (MySQL)</span>
+    <span class="fn">TO_CHAR</span>(<span class="col">hire_date</span>, <span class="str">'DD/MM/YYYY'</span>)         <span class="cm">-- format tanggal (Oracle)</span>
+    <span class="fn">TO_DATE</span>(<span class="str">'2025-01-15'</span>, <span class="str">'YYYY-MM-DD'</span>)     <span class="cm">-- string ke date (Oracle)</span>
+    <span class="fn">DATE_ADD</span>(<span class="col">hire_date</span>, <span class="kw">INTERVAL</span> <span class="num">1</span> <span class="kw">YEAR</span>)   <span class="cm">-- tambah 1 tahun (MySQL)</span>
+    <span class="fn">ADD_MONTHS</span>(<span class="col">hire_date</span>, <span class="num">6</span>)                <span class="cm">-- tambah 6 bulan (Oracle)</span>
+<span class="kw">FROM</span> <span class="tb">employees</span>;</pre>
+
+  <div class="section-subtitle">Numeric Functions</div>
+  <pre data-lang="SQL">
+<span class="kw">SELECT</span>
+    <span class="fn">ROUND</span>(<span class="col">salary</span>, <span class="num">2</span>)       <span class="cm">-- bulatkan 2 desimal</span>
+    <span class="fn">CEIL</span>(<span class="col">salary</span> / <span class="num">1000</span>)    <span class="cm">-- pembulatan ke atas</span>
+    <span class="fn">FLOOR</span>(<span class="col">salary</span> / <span class="num">1000</span>)   <span class="cm">-- pembulatan ke bawah</span>
+    <span class="fn">TRUNC</span>(<span class="col">salary</span>, <span class="num">-3</span>)      <span class="cm">-- potong digit (Oracle)</span>
+    <span class="fn">MOD</span>(<span class="col">emp_no</span>, <span class="num">2</span>)         <span class="cm">-- sisa bagi (modulo)</span>
+    <span class="fn">POWER</span>(<span class="num">2</span>, <span class="num">10</span>)            <span class="cm">-- 2^10 = 1024</span>
+    <span class="fn">SQRT</span>(<span class="num">144</span>)               <span class="cm">-- akar kuadrat = 12</span>
+    <span class="fn">ABS</span>(-<span class="num">500</span>)               <span class="cm">-- nilai absolut = 500</span>
+<span class="kw">FROM</span> <span class="tb">salaries</span>;</pre>
+
+  <div class="section-subtitle">Conditional Functions (CASE WHEN)</div>
+  <pre data-lang="SQL">
+<span class="cm">-- CASE WHEN sederhana</span>
+<span class="kw">SELECT</span>
+    <span class="col">first_name</span>, <span class="col">gender</span>,
+    <span class="kw">CASE</span> <span class="col">gender</span>
+        <span class="kw">WHEN</span> <span class="str">'M'</span> <span class="kw">THEN</span> <span class="str">'Laki-laki'</span>
+        <span class="kw">WHEN</span> <span class="str">'F'</span> <span class="kw">THEN</span> <span class="str">'Perempuan'</span>
+        <span class="kw">ELSE</span> <span class="str">'Tidak Diketahui'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> jenis_kelamin
+<span class="kw">FROM</span> <span class="tb">employees</span>;
+
+<span class="cm">-- CASE WHEN dengan kondisi range</span>
+<span class="kw">SELECT</span>
+    <span class="col">emp_no</span>, <span class="col">salary</span>,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> <span class="col">salary</span> <span class="op">>=</span> <span class="num">10000000</span> <span class="kw">THEN</span> <span class="str">'Tinggi'</span>
+        <span class="kw">WHEN</span> <span class="col">salary</span> <span class="op">>=</span>  <span class="num">7000000</span> <span class="kw">THEN</span> <span class="str">'Menengah'</span>
+        <span class="kw">ELSE</span> <span class="str">'Rendah'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> kategori_gaji
+<span class="kw">FROM</span> <span class="tb">salaries</span>;
+
+<span class="cm">-- COALESCE: ambil nilai pertama yang tidak NULL</span>
+<span class="kw">SELECT</span> <span class="fn">COALESCE</span>(<span class="col">to_date</span>, <span class="fn">CURDATE</span>()) <span class="kw">AS</span> tgl_aktif <span class="kw">FROM</span> <span class="tb">salaries</span>;
+
+<span class="cm">-- NULLIF: kembalikan NULL jika dua nilai sama</span>
+<span class="kw">SELECT</span> <span class="fn">NULLIF</span>(<span class="col">salary</span>, <span class="num">0</span>) <span class="kw">FROM</span> <span class="tb">salaries</span>;  <span class="cm">-- NULL jika salary=0</span>
+
+<span class="cm">-- NVL (Oracle) / IFNULL (MySQL)</span>
+<span class="kw">SELECT</span> <span class="fn">NVL</span>(<span class="col">to_date</span>, <span class="fn">SYSDATE</span>) <span class="kw">FROM</span> <span class="tb">salaries</span>;    <span class="cm">-- Oracle</span>
+<span class="kw">SELECT</span> <span class="fn">IFNULL</span>(<span class="col">to_date</span>, <span class="fn">NOW</span>()) <span class="kw">FROM</span> <span class="tb">salaries</span>;  <span class="cm">-- MySQL</span></pre>
+
+  <div class="section-subtitle">Contoh Query Kompleks — Rekap Akhir</div>
+  <pre data-lang="SQL">
+<span class="cm">-- Laporan lengkap: nama karyawan, departemen, jabatan, gaji, dan kategori</span>
+<span class="kw">SELECT</span>
+    <span class="fn">CONCAT</span>(<span class="col">e</span>.<span class="col">first_name</span>, <span class="str">' '</span>, <span class="col">e</span>.<span class="col">last_name</span>) <span class="kw">AS</span> nama_lengkap,
+    <span class="col">d</span>.<span class="col">dept_name</span>                              <span class="kw">AS</span> departemen,
+    <span class="col">t</span>.<span class="col">title</span>                                  <span class="kw">AS</span> jabatan,
+    <span class="col">s</span>.<span class="col">salary</span>                                 <span class="kw">AS</span> gaji,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> <span class="col">s</span>.<span class="col">salary</span> <span class="op">>=</span> <span class="num">10000000</span> <span class="kw">THEN</span> <span class="str">'Senior'</span>
+        <span class="kw">WHEN</span> <span class="col">s</span>.<span class="col">salary</span> <span class="op">>=</span>  <span class="num">7000000</span> <span class="kw">THEN</span> <span class="str">'Middle'</span>
+        <span class="kw">ELSE</span> <span class="str">'Junior'</span>
+    <span class="kw">END</span>                                      <span class="kw">AS</span> level,
+    <span class="fn">DATEDIFF</span>(<span class="fn">CURDATE</span>(), <span class="col">e</span>.<span class="col">hire_date</span>) / <span class="num">365</span> <span class="kw">AS</span> masa_kerja_tahun,
+    <span class="fn">RANK</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> <span class="col">d</span>.<span class="col">dept_name</span> <span class="kw">ORDER BY</span> <span class="col">s</span>.<span class="col">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> ranking_dept
+<span class="kw">FROM</span> <span class="tb">employees</span> <span class="col">e</span>
+<span class="kw">JOIN</span> <span class="tb">dept_emp</span>    <span class="col">de</span> <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">de</span>.<span class="col">emp_no</span>
+<span class="kw">JOIN</span> <span class="tb">departments</span> <span class="col">d</span>  <span class="kw">ON</span> <span class="col">de</span>.<span class="col">dept_no</span> <span class="op">=</span> <span class="col">d</span>.<span class="col">dept_no</span>
+<span class="kw">JOIN</span> <span class="tb">salaries</span>    <span class="col">s</span>  <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">s</span>.<span class="col">emp_no</span>
+<span class="kw">JOIN</span> <span class="tb">titles</span>      <span class="col">t</span>  <span class="kw">ON</span> <span class="col">e</span>.<span class="col">emp_no</span>  <span class="op">=</span> <span class="col">t</span>.<span class="col">emp_no</span>
+<span class="kw">WHERE</span> <span class="col">de</span>.<span class="col">to_date</span> <span class="op">=</span> <span class="str">'9999-01-01'</span>  <span class="cm">-- karyawan aktif</span>
+<span class="kw">ORDER BY</span> <span class="col">d</span>.<span class="col">dept_name</span>, <span class="col">s</span>.<span class="col">salary</span> <span class="kw">DESC</span>;</pre>
+
+</div>
+
+<div style="text-align:center; padding:2rem; color:#8b949e; font-family:Arial; font-size:0.8rem; border-top:1px solid #21262d; margin-top:2rem;">
+  SQL Complete Reference | Zalfa Ajeng Suardafa | 25/568990/SV/27577 | Praktikum Basis Data 2026
+</div>
+
+</div>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('.section[id]');
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
